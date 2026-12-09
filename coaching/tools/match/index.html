@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job post matcher | Worth It | Zoë Hall</title>
+<meta name="description" content="Paste a job post and your resume to see which skills match, which are missing, and get a message to the hiring manager.">
+<meta property="og:title" content="Job post matcher">
+<meta property="og:description" content="Paste a job post and your resume to see which skills match, which are missing, and get a message to the hiring manager.">
+<link rel="canonical" href="https://zoehall.dev/coaching/tools/match">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2D42;--body:#4A4D63;--line:#D3D8DF;--bg:#EDF2F4;--soft:#F4F6F8;--red:#D80032;--unit:#7D879B}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;font-size:clamp(40px,7vw,68px);margin:12px 0}
+h2.sec{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1;margin:0 0 12px}
+.lead{font-size:19px;color:var(--body);max-width:700px;margin:0 0 32px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--body)}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.res{position:sticky;top:20px;border-top:4px solid var(--ink)}
+@media(max-width:900px){.res{position:static}}
+.fld{margin-top:14px}.fld:first-child{margin-top:0}
+.fld label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.hint{display:block;font-size:13px;color:var(--body);font-weight:400}
+input[type=text],input:not([type]),textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--soft);font:inherit;font-size:16px;padding:11px 12px;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:700;font-size:17px;margin-bottom:8px;padding:0}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;line-height:1.4;background:#fff}
+.opt input{width:18px;height:18px;accent-color:var(--ink);margin-top:2px;flex:none}
+.opt:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}.btn.go:hover{color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.out{background:var(--soft);border-radius:10px;padding:16px 18px;margin-top:12px}
+.out p{margin:0 0 8px}.out p:last-child{margin:0}
+.warn{color:#8A5A00;background:#FFF6E0;border-radius:8px;padding:8px 12px;font-size:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px;margin:10px 0}
+.bar{height:16px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:8px;transition:width .3s}
+.bar i.b{background:var(--unit)}
+.num{text-align:right;white-space:nowrap}
+.cta{margin-top:22px;padding-top:18px;border-top:1px solid #E3E7EC}
+.note{font-size:13px;color:var(--body);margin-top:10px}
+.rules{margin:48px 0 56px;max-width:760px}.rules li{margin-bottom:6px;color:var(--body)}
+.link{background:none;border:0;padding:0;font:inherit;font-size:14px;text-decoration:underline;color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Coaching" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; padding: 28px 0; border-bottom: 1px solid #D3D8DF">
+<a href="/" aria-label="Zoë Hall, home" style="font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; font-size: 26px; letter-spacing: .5px; text-decoration: none; color: #2B2D42">Zoë Hall</a>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 1px; text-transform: uppercase"><li><a href="/coaching?to=tiers" style="text-decoration: none; color: #2B2D42">Tiers</a></li><li><a href="/coaching?to=resources" style="text-decoration: none; color: #2B2D42">Resources</a></li><li><a href="/coaching?to=contact" style="text-decoration: none; color: #2B2D42">Contact</a></li><li><a href="/coaching/quiz" style="text-decoration: none; color: #D80032; font-weight: 700">Find your path</a></li></ul>
+</nav>
+<main style="padding:48px 0 0">
+<div class="mono">Free tool · Job post matcher</div>
+<h1>Does your resume match the job?</h1>
+<p class="lead">Paste the job post and your resume. See which skills you already show, which ones are missing, and get a message for the hiring manager built from your own results.</p>
+<div class="layout">
+<form id="f" class="card" novalidate>
+<div class="two">
+<div class="fld"><label for="title">Role title</label><input id="title" data-f="title" placeholder="Senior Frontend Engineer"></div>
+<div class="fld"><label for="company">Company</label><input id="company" data-f="company" placeholder="Acme"></div>
+</div>
+<div class="fld"><label for="job">The job post <span class="hint">paste the whole thing</span></label><textarea id="job" data-f="job" style="min-height:180px"></textarea></div>
+<div class="fld"><label for="resume">Your resume <span class="hint">paste the text, one bullet per line</span></label><textarea id="resume" data-f="resume" style="min-height:180px"></textarea></div>
+<button type="button" class="link" id="reset" style="margin-top:12px">Clear</button>
+</form>
+<aside class="card res">
+<h2 class="mono" style="margin:0 0 8px">Your match</h2>
+<div id="out" aria-live="polite"></div>
+<div class="cta">
+<p style="margin:0 0 12px;font-weight:600">Want your resume rebuilt around the roles you want?</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn go" href="https://buy.stripe.com/6oUaEXbSq7nZ5BLeqW5gc03">Start Foundation</a>
+<a class="btn" href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a>
+</div></div>
+</aside>
+</div>
+<section class="rules" aria-labelledby="rules-h">
+<h2 id="rules-h" class="sec">How it works</h2>
+<ul><li>Looks for about 40 frontend and engineering skills, counting how often the post names each one. The skills they repeat count for more.</li><li>Your score is the share of those mentions your resume covers.</li><li>The message uses your own resume lines that have a number and a skill they ask for. Nothing is invented.</li><li>It only tells you what is missing. Add a skill only if you have really done it.</li><li>Everything stays in your browser. Nothing is sent anywhere.</li></ul>
+</section>
+</main>
+<footer id="contact" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 28px 0 40px; border-top: 1px solid #D3D8DF; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4A4D63">
+<span>Zoë Hall · Harrisburg, PA · Remote</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a><a href="/coaching/quiz">Find your path</a><a href="mailto:zoefhall@gmail.com">zoefhall@gmail.com</a><a href="https://www.linkedin.com/in/zoefhall">LinkedIn</a><a href="https://zoehall.dev">zoehall.dev</a></div>
+</footer>
+</div>
+<script>
+{
+
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1600)}catch(e){btn.textContent='Select and copy the text';}}
+
+
+const SK={"React": ["react", "react.js", "reactjs"], "TypeScript": ["typescript", "ts"], "JavaScript": ["javascript", "es6", "ecmascript"], "Next.js": ["next.js", "nextjs"], "Vue": ["vue", "vue.js"], "Angular": ["angular"], "Svelte": ["svelte"], "Node.js": ["node", "node.js", "nodejs"], "GraphQL": ["graphql", "apollo"], "REST APIs": ["rest", "restful", "rest api", "rest apis"], "HTML": ["html", "html5"], "CSS": ["css", "css3", "sass", "scss"], "Tailwind": ["tailwind", "tailwindcss"], "Design systems": ["design system", "design systems", "component library", "component libraries"], "Storybook": ["storybook"], "Accessibility": ["accessibility", "a11y", "wcag", "aria", "screen reader", "screen readers"], "Performance": ["performance", "web vitals", "core web vitals", "lighthouse", "page load", "load time", "bundle size"], "Testing": ["testing", "unit tests", "unit testing", "integration tests", "tdd"], "Jest": ["jest"], "Cypress": ["cypress"], "Playwright": ["playwright"], "Testing Library": ["testing library", "react testing library", "rtl"], "Redux": ["redux"], "State management": ["state management", "zustand", "mobx", "react query", "tanstack query"], "Webpack or Vite": ["webpack", "vite", "rollup", "esbuild"], "CI/CD": ["ci/cd", "ci", "continuous integration", "github actions"], "AWS": ["aws", "amazon web services", "lambda", "s3"], "GCP": ["gcp", "google cloud"], "Docker": ["docker", "containers"], "SQL": ["sql", "postgres", "postgresql", "mysql"], "Python": ["python"], "Figma": ["figma"], "Mobile": ["react native", "mobile", "ios", "android"], "Monorepo": ["monorepo", "nx", "turborepo"], "Analytics and experiments": ["a/b test", "a/b testing", "experimentation", "experiments", "analytics"], "AI and LLMs": ["llm", "llms", "ai", "machine learning", "openai", "genai"], "Mentoring": ["mentor", "mentored", "mentors", "mentoring", "mentorship", "coach", "coached", "coaching"], "Leadership": ["lead", "leading", "leadership", "tech lead", "technical leadership"], "Architecture": ["architecture", "architect", "system design", "scalable"], "Cross-functional work": ["cross-functional", "cross functional", "product managers", "product manager", "designers", "stakeholders", "partnered"], "Code review": ["code review", "code reviews", "reviewing code"], "Startup experience": ["startup", "start-up", "early-stage", "early stage", "0 to 1", "zero to one"]};
+const KEY='worthit-match-v1';let st=load(KEY,{});
+const f=document.getElementById('f'),out=document.getElementById('out');
+f.querySelectorAll('[data-f]').forEach(el=>el.value=st[el.dataset.f]||'');
+const rx=a=>new RegExp('(^|[^a-z0-9+#.])('+a.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')+')(?=$|[^a-z0-9+#])','gi');
+const count=(t,al)=>al.reduce((n,a)=>n+((t.match(rx(a))||[]).length),0);
+const has=(t,al)=>al.some(a=>rx(a).test(t));
+function analyze(){
+ const job=(st.job||'').toLowerCase(),res=(st.resume||'').toLowerCase();
+ if(job.trim().length<80||res.trim().length<80)return null;
+ const want=Object.entries(SK).map(([k,al])=>[k,al,count(job,al)]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]);
+ const hit=want.filter(([k,al])=>has(res,al)),miss=want.filter(([k,al])=>!has(res,al));
+ const wsum=want.reduce((s,x)=>s+x[2],0),hsum=hit.reduce((s,x)=>s+x[2],0);
+ const yrs=[...(st.job||'').matchAll(/(\d{1,2})\s*\+?\s*(?:-\s*\d+\s*)?years?/gi)].map(m=>+m[1]).filter(n=>n<30);
+ const lines=(st.resume||'').split(/\n+/).map(l=>l.replace(/^[\s•\-*·–]+/,'').trim()).filter(l=>l.length>20);
+ const proof=lines.map(l=>[l,hit.filter(([k,al])=>has(l.toLowerCase(),al)).length+(/\d/.test(l)?2:0)]).filter(x=>x[1]>2).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ return {want,hit,miss,score:wsum?Math.round(hsum/wsum*100):0,yrs:yrs.length?Math.max(...yrs):0,proof};
+}
+function message(a){
+ const t=(st.title||'').trim()||'[role]',co=(st.company||'').trim()||'[company]';
+ const PROPER=/^[A-Z][a-z]*[A-Z.]|^(React|Vue|Angular|Svelte|HTML|CSS|Tailwind|Storybook|Jest|Cypress|Playwright|Redux|AWS|GCP|Docker|SQL|Python|Figma|GraphQL|TypeScript|JavaScript)/;
+ const top=a.hit.slice(0,2).map(x=>PROPER.test(x[0])?x[0]:x[0].toLowerCase());
+ const focus=top.length?top.join(' and '):'[something from the job post]';
+ const b=a.proof.length?a.proof.map(p=>'– '+p.replace(/\.$/,'')+'.').join('\n'):'– [your strongest result with a number]';
+ return `I was researching the ${t} role on your team. Your search for someone who has worked on ${focus} caught my attention.\n\nRecently, I have:\n${b}\n\nIf you'd be open to it, could we hop on a call so I can learn more about this role and how you've liked working at ${co}?`;
+}
+function render(){
+ const a=analyze();
+ if(!a){out.innerHTML='<p style="color:var(--body)">Paste the job post and your resume and your match shows here.</p>';return}
+ if(!a.want.length){out.innerHTML='<p>No skills from the list showed up in this job post. It may be a non-engineering role, or the post may be too short.</p>';return}
+ const chip=(k,n,on)=>`<li style="display:inline-flex;gap:6px;align-items:center;border:1px solid ${on?'var(--ink)':'var(--line)'};background:${on?'var(--soft)':'#fff'};border-radius:999px;padding:4px 12px;margin:0 6px 8px 0;font-size:14px">${esc(k)}<span style="color:var(--body);font-size:12px">×${n}</span></li>`;
+ const verdict=a.score>=75?'Strong match. Apply, and lead with the skills they repeat most.':a.score>=50?'Close. Fill the top gaps you really have before you apply.':'A stretch. Apply only if the missing skills are ones you have and just did not list.';
+ out.innerHTML=`<p style="font-family:Anton,sans-serif;font-size:56px;line-height:1;margin:0;letter-spacing:-1px">${a.score}<span style="font-size:.5em;margin-left:.1em;color:var(--unit)">%</span></p>
+ <p style="margin:6px 0 0"><strong>${verdict}</strong></p>
+ <p class="note">${a.hit.length} of ${a.want.length} skills from the post show up in your resume, weighted by how often the post mentions each one.${a.yrs?` The post asks for ${a.yrs}+ years.`:''}</p>
+ <div class="lbl" style="margin-top:16px">Missing from your resume</div>
+ <ul style="list-style:none;padding:0;margin:0">${a.miss.map(([k,,n])=>chip(k,n,false)).join('')||'<li style="color:var(--body)">Nothing. Every skill they list is on your resume.</li>'}</ul>
+ ${a.miss.length?`<div class="out"><p><strong>Start with ${esc(a.miss[0][0])}.</strong> If you have done it, add a bullet that names it with a result. If you have not, leave it off. Never list a skill you cannot talk about in an interview.</p></div>`:''}
+ <div class="lbl" style="margin-top:16px">Already on your resume</div>
+ <ul style="list-style:none;padding:0;margin:0">${a.hit.map(([k,,n])=>chip(k,n,true)).join('')||'<li style="color:var(--body)">None yet.</li>'}</ul>
+ <div class="lbl" style="margin-top:18px">Message to the hiring manager</div>
+ <div class="out" style="white-space:pre-wrap;background:#fff;border:1px solid var(--line)">${esc(message(a))}</div>
+ <button type="button" class="link" id="copy" style="margin-top:6px">Copy message</button>
+ <p class="note">The bullets come from your own resume lines that have a number and a skill they ask for. Edit them before you send.</p>`;
+ document.getElementById('copy').onclick=e=>copyText(message(a),e.target);
+}
+f.addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;st[k]=e.target.value;save(KEY,st);render()});
+document.getElementById('reset').onclick=()=>{st={};f.querySelectorAll('[data-f]').forEach(el=>el.value='');save(KEY,st);render()};
+render();
+
+}
+</script>
+</body>
+</html>

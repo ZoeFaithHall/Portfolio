@@ -18,6 +18,7 @@ export default defineConfig({
         interview: path.resolve(import.meta.dirname, 'coaching/tools/interview/index.html'),
         headline: path.resolve(import.meta.dirname, 'coaching/tools/headline/index.html'),
         posts: path.resolve(import.meta.dirname, 'coaching/tools/posts/index.html'),
+        match: path.resolve(import.meta.dirname, 'coaching/tools/match/index.html'),
       },
     },
   },
