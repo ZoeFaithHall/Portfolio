@@ -29,16 +29,16 @@ h2.sec{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;fon
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
 .res{position:sticky;top:20px;border-top:4px solid var(--ink)}
 @media(max-width:900px){.res{position:static}}
-.fld{margin-top:14px}.fld:first-child{margin-top:0}
-.fld label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
-.hint{display:block;font-size:13px;color:var(--body);font-weight:400}
-input[type=text],input:not([type]),textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--soft);font:inherit;font-size:16px;padding:11px 12px;color:var(--ink)}
+form.card{display:flex;flex-direction:column;gap:20px}.fld{margin:0!important}
+.fld label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:6px;line-height:1.35}
+.hint{display:block;font-size:13px;color:var(--body);font-weight:400}.fld label .hint{display:inline;margin-left:6px;color:var(--unit)}.fld label .hint::before{content:'· ';}
+input[type=text],input:not([type]),textarea,select{display:block;width:100%;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font:inherit;font-size:16px;line-height:1.4;padding:12px 14px;color:var(--ink);margin:0}select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232B2D42' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink);background-color:#fff;box-shadow:0 0 0 3px rgba(43,45,66,.15)}::placeholder{color:#A3AAB8;opacity:1}
 textarea{min-height:84px;resize:vertical}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 16px;align-items:end}
 @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
-fieldset{border:0;margin:0 0 18px;padding:0}
-legend{font-weight:700;font-size:17px;margin-bottom:8px;padding:0}
-.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;line-height:1.4;background:#fff}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;min-width:0}
+legend{font-weight:700;font-size:17px;margin-bottom:2px;padding:0;float:left;width:100%}legend+*{clear:both}legend .hint{margin-top:2px}form.card>fieldset+fieldset{border-top:1px solid #E3E7EC;padding-top:22px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 -8px;cursor:pointer;font-size:15px;line-height:1.4;background:#fff}
 .opt input{width:18px;height:18px;accent-color:var(--ink);margin-top:2px;flex:none}
 .opt:has(input:checked){border-color:var(--ink);background:var(--soft)}
 .opt:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
@@ -80,7 +80,7 @@ legend{font-weight:700;font-size:17px;margin-bottom:8px;padding:0}
 <div class="fld"><label for="offer">Their offer <span class="hint">if you have one</span></label><input id="offer" data-f="offer" inputmode="decimal" placeholder="172000"></div>
 <div class="fld"><label for="other">Another real offer <span class="hint">optional</span></label><input id="other" data-f="other" inputmode="decimal" placeholder="182000"></div>
 </div>
-<button type="button" class="link" id="reset" style="margin-top:12px">Clear</button>
+<button type="button" class="link" id="reset" style="align-self:flex-start">Clear</button>
 </form>
 <aside class="card res">
 <h2 class="mono" style="margin:0 0 8px">Your scripts</h2>
