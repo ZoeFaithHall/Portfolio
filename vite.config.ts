@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: path.resolve(import.meta.dirname, 'index.html'),
         coaching: path.resolve(import.meta.dirname, 'coaching/index.html'),
+        quiz: path.resolve(import.meta.dirname, 'coaching/quiz/index.html'),
       },
     },
   },
