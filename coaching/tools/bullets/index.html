@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume bullet rewriter | Worth It | Zoë Hall</title>
+<meta name="description" content="Turn resume tasks into result-first bullets with a number, and check old bullets for filler words.">
+<meta property="og:title" content="Resume bullet rewriter">
+<meta property="og:description" content="Turn resume tasks into result-first bullets with a number, and check old bullets for filler words.">
+<link rel="canonical" href="https://zoehall.dev/coaching/tools/bullets">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2D42;--body:#4A4D63;--line:#D3D8DF;--bg:#EDF2F4;--soft:#F4F6F8;--red:#D80032;--unit:#7D879B}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;font-size:clamp(40px,7vw,68px);margin:12px 0}
+h2.sec{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1;margin:0 0 12px}
+.lead{font-size:19px;color:var(--body);max-width:700px;margin:0 0 32px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--body)}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.res{position:sticky;top:20px;border-top:4px solid var(--ink)}
+@media(max-width:900px){.res{position:static}}
+.fld{margin-top:14px}.fld:first-child{margin-top:0}
+.fld label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.hint{display:block;font-size:13px;color:var(--body);font-weight:400}
+input[type=text],input:not([type]),textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--soft);font:inherit;font-size:16px;padding:11px 12px;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:700;font-size:17px;margin-bottom:8px;padding:0}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;line-height:1.4;background:#fff}
+.opt input{width:18px;height:18px;accent-color:var(--ink);margin-top:2px;flex:none}
+.opt:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}.btn.go:hover{color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.out{background:var(--soft);border-radius:10px;padding:16px 18px;margin-top:12px}
+.out p{margin:0 0 8px}.out p:last-child{margin:0}
+.warn{color:#8A5A00;background:#FFF6E0;border-radius:8px;padding:8px 12px;font-size:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px;margin:10px 0}
+.bar{height:16px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:8px;transition:width .3s}
+.bar i.b{background:var(--unit)}
+.num{text-align:right;white-space:nowrap}
+.cta{margin-top:22px;padding-top:18px;border-top:1px solid #E3E7EC}
+.note{font-size:13px;color:var(--body);margin-top:10px}
+.rules{margin:48px 0 56px;max-width:760px}.rules li{margin-bottom:6px;color:var(--body)}
+.link{background:none;border:0;padding:0;font:inherit;font-size:14px;text-decoration:underline;color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Coaching" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; padding: 28px 0; border-bottom: 1px solid #D3D8DF">
+<a href="/" aria-label="Zoë Hall, home" style="font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; font-size: 26px; letter-spacing: .5px; text-decoration: none; color: #2B2D42">Zoë Hall</a>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 1px; text-transform: uppercase"><li><a href="/coaching?to=tiers" style="text-decoration: none; color: #2B2D42">Tiers</a></li><li><a href="/coaching?to=resources" style="text-decoration: none; color: #2B2D42">Resources</a></li><li><a href="/coaching?to=contact" style="text-decoration: none; color: #2B2D42">Contact</a></li><li><a href="/coaching/quiz" style="text-decoration: none; color: #D80032; font-weight: 700">Find your path</a></li></ul>
+</nav>
+<main style="padding:48px 0 0">
+<div class="mono">Free tool · Resume bullet rewriter</div>
+<h1>Turn a task into a result</h1>
+<p class="lead">Recruiters skim for what changed because you were there. Fill in the result first and this writes the bullet, then checks your old ones for filler.</p>
+<div class="layout">
+<form id="f" class="card" novalidate>
+<div class="two">
+<div class="fld"><label for="verb">Result verb</label><select id="verb" data-f="verb"><option>Cut</option><option>Reduced</option><option>Raised</option><option>Increased</option><option>Grew</option><option>Saved</option><option>Launched</option><option>Rebuilt</option><option>Led</option><option>Automated</option></select></div>
+<div class="fld"><label for="what">What changed</label><input id="what" data-f="what" placeholder="checkout load time"></div>
+</div>
+<div class="two">
+<div class="fld"><label for="from">From <span class="hint">optional</span></label><input id="from" data-f="from" placeholder="4.2s"></div>
+<div class="fld"><label for="to">To</label><input id="to" data-f="to" placeholder="1.6s"></div>
+</div>
+<div class="fld"><label for="scale">Or the scale <span class="hint">when there's no before and after</span></label><input id="scale" data-f="scale" placeholder="for 400K monthly visitors"></div>
+<div class="fld"><label for="how">How you did it</label><input id="how" data-f="how" placeholder="moving the page to server rendering"></div>
+<div class="fld"><label for="tool">Tool <span class="hint">optional</span></label><input id="tool" data-f="tool" placeholder="Next.js"></div>
+<div class="btns"><button type="button" class="btn" id="add">Add to my list</button></div>
+<div class="fld" style="margin-top:24px"><label for="old">Check an old bullet <span class="hint">paste one in and see what to fix</span></label><textarea id="old" data-f="old" placeholder="Responsible for working on the checkout page using React."></textarea></div>
+<div id="check" aria-live="polite"></div>
+</form>
+<aside class="card res">
+<h2 class="mono" style="margin:0 0 8px">Your bullet</h2>
+<div id="out" class="out" aria-live="polite" style="background:#fff;border:1px solid var(--line);font-size:17px"></div>
+<div id="wc" class="note"></div>
+<h2 class="mono" style="margin:22px 0 8px">Your list</h2>
+<ul id="list" style="padding-left:18px;margin:0"></ul>
+<div class="btns"><button type="button" class="btn" id="copy">Copy all</button><button type="button" class="link" id="clear">Clear list</button></div>
+<div class="cta">
+<p style="margin:0 0 12px;font-weight:600">Want your whole resume rewritten as a case study?</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn go" href="https://buy.stripe.com/6oUaEXbSq7nZ5BLeqW5gc03">Start Foundation</a>
+<a class="btn" href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a>
+</div></div>
+</aside>
+</div>
+<section class="rules" aria-labelledby="rules-h">
+<h2 id="rules-h" class="sec">How it works</h2>
+<ul><li>Result first, then how. The reader sees what changed before they see the task.</li><li>One number per bullet. If you do not have a before and after, give the scale instead.</li><li>Flags filler like "responsible for" and "worked on," bullets with no number, and bullets over 25 words.</li><li>Your list is saved in your browser only.</li></ul>
+</section>
+</main>
+<footer id="contact" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 28px 0 40px; border-top: 1px solid #D3D8DF; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4A4D63">
+<span>Zoë Hall · Harrisburg, PA · Remote</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a><a href="/coaching/quiz">Find your path</a><a href="mailto:zoefhall@gmail.com">zoefhall@gmail.com</a><a href="https://www.linkedin.com/in/zoefhall">LinkedIn</a><a href="https://zoehall.dev">zoehall.dev</a></div>
+</footer>
+</div>
+<script>
+{
+
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1600)}catch(e){btn.textContent='Select and copy the text';}}
+
+
+const KEY='worthit-bullets-v1';let st=load(KEY,{verb:'Cut',list:[]});
+const f=document.getElementById('f'),out=document.getElementById('out'),list=document.getElementById('list');
+f.querySelectorAll('[data-f]').forEach(el=>{if(st[el.dataset.f]!=null)el.value=st[el.dataset.f]});
+const FILLER=['responsible for','worked on','helped with','assisted','participated in','various','duties included','tasked with','utilized','leveraged'];
+function bullet(){
+ const g=k=>(st[k]||'').trim();
+ if(!g('what'))return '';
+ let b=`${g('verb')||'Cut'} ${g('what')}`;
+ if(g('from')&&g('to'))b+=` from ${g('from')} to ${g('to')}`;else if(g('to'))b+=` to ${g('to')}`;
+ if(g('scale'))b+=` ${g('scale')}`;
+ if(g('how'))b+=` by ${g('how')}`;
+ if(g('tool'))b+=` in ${g('tool')}`;
+ return b.charAt(0).toUpperCase()+b.slice(1)+'.';
+}
+function render(){
+ const b=bullet();out.textContent=b||'Fill in what changed and how, and your bullet shows here.';
+ const w=b?b.split(/\s+/).length:0;
+ const hasNum=/\d/.test(b);
+ document.getElementById('wc').textContent=b?`${w} words${w>25?', try to get under 25':''}${hasNum?'':' · add a number if you have one'}`:'';
+ list.innerHTML=st.list.map((x,i)=>`<li style="margin-bottom:8px">${esc(x)} <button type="button" class="link" data-del="${i}" aria-label="Remove bullet ${i+1}">Remove</button></li>`).join('')||'<li style="list-style:none;margin-left:-18px;color:var(--body)">Bullets you add show here.</li>';
+ const old=(st.old||'').toLowerCase().trim(),c=document.getElementById('check');
+ if(!old){c.innerHTML='';return}
+ const issues=[];
+ FILLER.filter(p=>old.includes(p)).forEach(p=>issues.push(`Cut "${p}". Start with the result instead.`));
+ if(!/\d/.test(old))issues.push('No number yet. Add one: time, money, users, teams or a percent.');
+ if(old.split(/\s+/).length>25)issues.push('Over 25 words. Keep one result per bullet.');
+ c.innerHTML=issues.length?issues.map(i=>`<div class="warn">${esc(i)}</div>`).join(''):'<div class="out">This one already leads with a result and has a number.</div>';
+}
+f.addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;st[k]=e.target.value;save(KEY,st);render()});
+document.getElementById('add').onclick=()=>{const b=bullet();if(!b)return;st.list.push(b);save(KEY,st);render()};
+list.addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;st.list.splice(+i,1);save(KEY,st);render()});
+document.getElementById('copy').onclick=e=>copyText(st.list.map(x=>'• '+x).join('\n'),e.target);
+document.getElementById('clear').onclick=()=>{st.list=[];save(KEY,st);render()};
+render();
+
+}
+</script>
+</body>
+</html>

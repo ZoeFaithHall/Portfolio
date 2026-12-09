@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level self-check | Worth It | Zoë Hall</title>
+<meta name="description" content="Rate your work across scope, decisions, influence, mentoring and ambiguity, and see where you already work at the next level.">
+<meta property="og:title" content="Level self-check">
+<meta property="og:description" content="Rate your work across scope, decisions, influence, mentoring and ambiguity, and see where you already work at the next level.">
+<link rel="canonical" href="https://zoehall.dev/coaching/tools/level">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2D42;--body:#4A4D63;--line:#D3D8DF;--bg:#EDF2F4;--soft:#F4F6F8;--red:#D80032;--unit:#7D879B}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;font-size:clamp(40px,7vw,68px);margin:12px 0}
+h2.sec{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1;margin:0 0 12px}
+.lead{font-size:19px;color:var(--body);max-width:700px;margin:0 0 32px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--body)}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.res{position:sticky;top:20px;border-top:4px solid var(--ink)}
+@media(max-width:900px){.res{position:static}}
+.fld{margin-top:14px}.fld:first-child{margin-top:0}
+.fld label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.hint{display:block;font-size:13px;color:var(--body);font-weight:400}
+input[type=text],input:not([type]),textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--soft);font:inherit;font-size:16px;padding:11px 12px;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:700;font-size:17px;margin-bottom:8px;padding:0}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;line-height:1.4;background:#fff}
+.opt input{width:18px;height:18px;accent-color:var(--ink);margin-top:2px;flex:none}
+.opt:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}.btn.go:hover{color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.out{background:var(--soft);border-radius:10px;padding:16px 18px;margin-top:12px}
+.out p{margin:0 0 8px}.out p:last-child{margin:0}
+.warn{color:#8A5A00;background:#FFF6E0;border-radius:8px;padding:8px 12px;font-size:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px;margin:10px 0}
+.bar{height:16px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:8px;transition:width .3s}
+.bar i.b{background:var(--unit)}
+.num{text-align:right;white-space:nowrap}
+.cta{margin-top:22px;padding-top:18px;border-top:1px solid #E3E7EC}
+.note{font-size:13px;color:var(--body);margin-top:10px}
+.rules{margin:48px 0 56px;max-width:760px}.rules li{margin-bottom:6px;color:var(--body)}
+.link{background:none;border:0;padding:0;font:inherit;font-size:14px;text-decoration:underline;color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Coaching" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; padding: 28px 0; border-bottom: 1px solid #D3D8DF">
+<a href="/" aria-label="Zoë Hall, home" style="font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; font-size: 26px; letter-spacing: .5px; text-decoration: none; color: #2B2D42">Zoë Hall</a>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 1px; text-transform: uppercase"><li><a href="/coaching?to=tiers" style="text-decoration: none; color: #2B2D42">Tiers</a></li><li><a href="/coaching?to=resources" style="text-decoration: none; color: #2B2D42">Resources</a></li><li><a href="/coaching?to=contact" style="text-decoration: none; color: #2B2D42">Contact</a></li><li><a href="/coaching/quiz" style="text-decoration: none; color: #D80032; font-weight: 700">Find your path</a></li></ul>
+</nav>
+<main style="padding:48px 0 0">
+<div class="mono">Free tool · Level self-check</div>
+<h1>Are you already working at the next level?</h1>
+<p class="lead">Five questions about how you actually work. You will see where you already operate at the level you want and the one area to work on first.</p>
+<div class="layout">
+<form id="f" class="card" novalidate>
+<div class="fld" style="margin-bottom:18px"><label for="target">The level you're aiming for</label>
+<select id="target"><option>Senior</option><option selected>Staff</option><option>Principal</option></select></div>
+<fieldset><legend>Scope<span class="hint">Which sounds most like your last six months?</span></legend><label class="opt"><input type="radio" name="scope" value="0"><span>I finish well-defined tasks on my own</span></label><label class="opt"><input type="radio" name="scope" value="1"><span>I own features end to end, from plan to release</span></label><label class="opt"><input type="radio" name="scope" value="2"><span>I own a system or area that several teams depend on</span></label><label class="opt"><input type="radio" name="scope" value="3"><span>I set technical direction across the organization</span></label></fieldset><fieldset><legend>Technical decisions<span class="hint">When a big technical choice comes up, what is your role?</span></legend><label class="opt"><input type="radio" name="decisions" value="0"><span>I implement the approach the team picks</span></label><label class="opt"><input type="radio" name="decisions" value="1"><span>I propose the approach for my projects and defend the tradeoffs</span></label><label class="opt"><input type="radio" name="decisions" value="2"><span>I make decisions that change how other teams build</span></label><label class="opt"><input type="radio" name="decisions" value="3"><span>I set the standards and long-term bets everyone builds on</span></label></fieldset><fieldset><legend>Influence<span class="hint">Who listens when you push for a change?</span></legend><label class="opt"><input type="radio" name="influence" value="0"><span>My own team</span></label><label class="opt"><input type="radio" name="influence" value="1"><span>My team and the people we work with closely</span></label><label class="opt"><input type="radio" name="influence" value="2"><span>Several teams, including their leads</span></label><label class="opt"><input type="radio" name="influence" value="3"><span>Leadership across engineering and product</span></label></fieldset><fieldset><legend>Mentoring<span class="hint">How do you help other engineers grow?</span></legend><label class="opt"><input type="radio" name="mentoring" value="0"><span>I answer questions when people ask</span></label><label class="opt"><input type="radio" name="mentoring" value="1"><span>I review code and guide newer engineers on my team</span></label><label class="opt"><input type="radio" name="mentoring" value="2"><span>I have helped people get promoted and raised the bar for a team</span></label><label class="opt"><input type="radio" name="mentoring" value="3"><span>I build the programs and paths other mentors use</span></label></fieldset><fieldset><legend>Ambiguity<span class="hint">When the problem itself is unclear, what do you do?</span></legend><label class="opt"><input type="radio" name="ambiguity" value="0"><span>I ask for clearer requirements</span></label><label class="opt"><input type="radio" name="ambiguity" value="1"><span>I clarify the problem for my project and pick a path</span></label><label class="opt"><input type="radio" name="ambiguity" value="2"><span>I turn a vague goal into a plan several teams can follow</span></label><label class="opt"><input type="radio" name="ambiguity" value="3"><span>I find the problems nobody has named yet and frame them</span></label></fieldset>
+<button type="button" class="link" id="reset">Start over</button>
+</form>
+<aside class="card res" aria-live="polite">
+<h2 class="mono" style="margin:0 0 8px">Your result</h2>
+<div id="out"><p style="color:var(--body)">Answer the five questions and your result shows here.</p></div>
+<div class="cta">
+<p style="margin:0 0 12px;font-weight:600">Want help closing the gap?</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn go" href="https://buy.stripe.com/00w14n2hQfUv3tDgz45gc04">Start Momentum</a>
+<a class="btn" href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a>
+</div></div>
+<p class="note">Next step: turn your strongest areas into evidence with the <a href="/coaching/tools/promo">promotion case builder</a>.</p>
+</aside>
+</div>
+<section class="rules" aria-labelledby="rules-h">
+<h2 id="rules-h" class="sec">How it works</h2>
+<ul><li>Five areas that show up on most engineering career ladders. The wording is Zoë's, not any one company's ladder.</li><li>Each answer maps to mid, senior, staff or principal, and your result compares it to the level you pick.</li><li>It is a self-rating, so the result describes how you see your work, not how a company would level you.</li><li>Your answers are saved in your browser only.</li></ul>
+</section>
+</main>
+<footer id="contact" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 28px 0 40px; border-top: 1px solid #D3D8DF; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4A4D63">
+<span>Zoë Hall · Harrisburg, PA · Remote</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a><a href="/coaching/quiz">Find your path</a><a href="mailto:zoefhall@gmail.com">zoefhall@gmail.com</a><a href="https://www.linkedin.com/in/zoefhall">LinkedIn</a><a href="https://zoehall.dev">zoehall.dev</a></div>
+</footer>
+</div>
+<script>
+{
+
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1600)}catch(e){btn.textContent='Select and copy the text';}}
+
+
+const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const DIMS=[["scope", "Scope"], ["decisions", "Technical decisions"], ["influence", "Influence"], ["mentoring", "Mentoring"], ["ambiguity", "Ambiguity"]],LV=["Mid", "Senior", "Staff", "Principal"],TIPS={"scope": "Ask to own something other teams depend on, even a small shared piece, and write down who relies on it.", "decisions": "Write a short decision doc for your next technical choice, including the options you rejected and why. Share it beyond your team.", "influence": "Pick one change you believe in and get two other teams to adopt it. Keep a note of who said yes.", "mentoring": "Choose one person to help toward their next level and set a regular time with them. Their promotion becomes your evidence.", "ambiguity": "Next time a goal is vague, write the one-page plan before anyone asks for it, then share it with your manager."};
+const KEY='worthit-level-v1';let st=load(KEY,{target:'Staff'});
+const f=document.getElementById('f'),out=document.getElementById('out'),tg=document.getElementById('target');
+tg.value=st.target||'Staff';
+for(const[k]of DIMS){if(st[k]!=null){const r=f.querySelector(`input[name=${k}][value="${st[k]}"]`);if(r)r.checked=true}}
+function render(){
+ const done=DIMS.filter(([k])=>st[k]!=null);
+ if(done.length<DIMS.length){out.innerHTML=`<p style="color:var(--body)">${done.length} of 5 answered. Your result shows when all five are done.</p>`;return}
+ const t=LV.indexOf(tg.value);
+ const at=DIMS.filter(([k])=>+st[k]>=t),gap=DIMS.filter(([k])=>+st[k]<t);
+ gap.sort((a,b)=>st[a[0]]-st[b[0]]);
+ const bars=DIMS.map(([k,l])=>`<div class="row"><span>${l.split(' ')[0]}</span><div class="bar"><i class="${+st[k]>=t?'':'b'}" style="width:${(+st[k]+1)*25}%"></i></div><span class="num">${LV[st[k]]}</span></div>`).join('');
+ const lead=gap.length===0?`<strong>You describe yourself at ${tg.value} level or above in all five areas.</strong> Your next step is proof, not growth.`
+  :at.length?`<strong>You describe yourself at ${tg.value} level in ${andList(at.map(d=>d[1].toLowerCase()))}.</strong> ${andList(gap.map(d=>d[1]).map((x,i)=>i?x.toLowerCase():x))} still read${gap.length===1?'s':''} below it.`
+  :`<strong>Every area still reads below ${tg.value}.</strong> That's useful to know before you ask for it.`;
+ const tip=gap.length?`<p><strong>Start with ${gap[0][1].toLowerCase()}.</strong> ${TIPS[gap[0][0]]}</p>`:`<p>Write down one example for each area, with a number where you can. That's your promotion case.</p>`;
+ out.innerHTML=`<p style="font-size:18px;line-height:1.45">${lead}</p>${bars}<div class="out">${tip}</div><p class="note">This is your own rating. It shows how you describe your work, not how a company would level you.</p>`;
+}
+f.addEventListener('change',e=>{const t=e.target;if(t.name)st[t.name]=+t.value;if(t.id==='target')st.target=t.value;save(KEY,st);render()});
+document.getElementById('reset').onclick=()=>{st={target:tg.value};f.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);save(KEY,st);render()};
+render();
+
+}
+</script>
+</body>
+</html>

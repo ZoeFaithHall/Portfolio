@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post idea generator | Worth It | Zoë Hall</title>
+<meta name="description" content="Turn things you fixed or learned at work into teaching post outlines with a hook, wrong and right, a rule and a graphic idea.">
+<meta property="og:title" content="Post idea generator">
+<meta property="og:description" content="Turn things you fixed or learned at work into teaching post outlines with a hook, wrong and right, a rule and a graphic idea.">
+<link rel="canonical" href="https://zoehall.dev/coaching/tools/posts">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2D42;--body:#4A4D63;--line:#D3D8DF;--bg:#EDF2F4;--soft:#F4F6F8;--red:#D80032;--unit:#7D879B}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;font-size:clamp(40px,7vw,68px);margin:12px 0}
+h2.sec{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1;margin:0 0 12px}
+.lead{font-size:19px;color:var(--body);max-width:700px;margin:0 0 32px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--body)}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.res{position:sticky;top:20px;border-top:4px solid var(--ink)}
+@media(max-width:900px){.res{position:static}}
+.fld{margin-top:14px}.fld:first-child{margin-top:0}
+.fld label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.hint{display:block;font-size:13px;color:var(--body);font-weight:400}
+input[type=text],input:not([type]),textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--soft);font:inherit;font-size:16px;padding:11px 12px;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:700;font-size:17px;margin-bottom:8px;padding:0}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;line-height:1.4;background:#fff}
+.opt input{width:18px;height:18px;accent-color:var(--ink);margin-top:2px;flex:none}
+.opt:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}.btn.go:hover{color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.out{background:var(--soft);border-radius:10px;padding:16px 18px;margin-top:12px}
+.out p{margin:0 0 8px}.out p:last-child{margin:0}
+.warn{color:#8A5A00;background:#FFF6E0;border-radius:8px;padding:8px 12px;font-size:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px;margin:10px 0}
+.bar{height:16px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:8px;transition:width .3s}
+.bar i.b{background:var(--unit)}
+.num{text-align:right;white-space:nowrap}
+.cta{margin-top:22px;padding-top:18px;border-top:1px solid #E3E7EC}
+.note{font-size:13px;color:var(--body);margin-top:10px}
+.rules{margin:48px 0 56px;max-width:760px}.rules li{margin-bottom:6px;color:var(--body)}
+.link{background:none;border:0;padding:0;font:inherit;font-size:14px;text-decoration:underline;color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Coaching" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; padding: 28px 0; border-bottom: 1px solid #D3D8DF">
+<a href="/" aria-label="Zoë Hall, home" style="font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; font-size: 26px; letter-spacing: .5px; text-decoration: none; color: #2B2D42">Zoë Hall</a>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 1px; text-transform: uppercase"><li><a href="/coaching?to=tiers" style="text-decoration: none; color: #2B2D42">Tiers</a></li><li><a href="/coaching?to=resources" style="text-decoration: none; color: #2B2D42">Resources</a></li><li><a href="/coaching?to=contact" style="text-decoration: none; color: #2B2D42">Contact</a></li><li><a href="/coaching/quiz" style="text-decoration: none; color: #D80032; font-weight: 700">Find your path</a></li></ul>
+</nav>
+<main style="padding:48px 0 0">
+<div class="mono">Free tool · Post idea generator</div>
+<h1>Turn your work into posts</h1>
+<p class="lead">The posts people save teach one thing they can use. Give three things you fixed or learned, and get an outline for each.</p>
+<div class="layout">
+<form id="f" class="card" novalidate>
+<fieldset style=""><legend>Something you fixed or learned</legend>
+<div class="fld"><label for="i1topic">The topic in a few words</label><input id="i1topic" data-f="i1topic" placeholder="keyboard focus in modals"></div>
+<div class="fld"><label for="i1wrong">What was wrong</label><input id="i1wrong" data-f="i1wrong" placeholder="focus stayed on the page behind the modal"></div>
+<div class="fld"><label for="i1right">What you did instead</label><input id="i1right" data-f="i1right" placeholder="moved focus in, trapped it, returned it to the button on close"></div>
+<div class="fld"><label for="i1rule">The rule you'd tell another engineer</label><input id="i1rule" data-f="i1rule" placeholder="every modal needs a way back"></div></fieldset><fieldset style="border-top:1px solid #E3E7EC;padding-top:14px"><legend>Something you fixed or learned <span class="hint">optional</span></legend>
+<div class="fld"><label for="i2topic">The topic in a few words</label><input id="i2topic" data-f="i2topic" placeholder="flaky tests"></div>
+<div class="fld"><label for="i2wrong">What was wrong</label><input id="i2wrong" data-f="i2wrong" placeholder="tests depended on the current date"></div>
+<div class="fld"><label for="i2right">What you did instead</label><input id="i2right" data-f="i2right" placeholder="froze the clock in tests"></div>
+<div class="fld"><label for="i2rule">The rule you'd tell another engineer</label><input id="i2rule" data-f="i2rule" placeholder="never let tests read the real clock"></div></fieldset><fieldset style="border-top:1px solid #E3E7EC;padding-top:14px"><legend>Something you fixed or learned <span class="hint">optional</span></legend>
+<div class="fld"><label for="i3topic">The topic in a few words</label><input id="i3topic" data-f="i3topic" placeholder="slow builds"></div>
+<div class="fld"><label for="i3wrong">What was wrong</label><input id="i3wrong" data-f="i3wrong" placeholder="every change rebuilt the whole app"></div>
+<div class="fld"><label for="i3right">What you did instead</label><input id="i3right" data-f="i3right" placeholder="split the build so only changed packages rebuild"></div>
+<div class="fld"><label for="i3rule">The rule you'd tell another engineer</label><input id="i3rule" data-f="i3rule" placeholder="cache whatever stayed the same"></div></fieldset>
+<button type="button" class="link" id="reset">Clear</button>
+</form>
+<aside class="card res">
+<h2 class="mono" style="margin:0 0 8px">Your post outlines</h2>
+<div id="out" aria-live="polite"></div>
+<div class="cta">
+<p style="margin:0 0 12px;font-weight:600">Want to find your voice and write six posts together?</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn go" href="https://buy.stripe.com/5kQfZhg8G9w7e8hdmS5gc05">Start All In</a>
+<a class="btn" href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a>
+</div></div>
+</aside>
+</div>
+<section class="rules" aria-labelledby="rules-h">
+<h2 id="rules-h" class="sec">How it works</h2>
+<ul><li>The same shape as Zoë's teaching post that reached 117K impressions: a question, wrong next to right, and a rule.</li><li>It starts from something real you did, so the post sounds like you.</li><li>You get an outline, not finished text, so you write it in your own words.</li><li>Your notes stay in your browser.</li></ul>
+</section>
+</main>
+<footer id="contact" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 28px 0 40px; border-top: 1px solid #D3D8DF; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4A4D63">
+<span>Zoë Hall · Harrisburg, PA · Remote</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a><a href="/coaching/quiz">Find your path</a><a href="mailto:zoefhall@gmail.com">zoefhall@gmail.com</a><a href="https://www.linkedin.com/in/zoefhall">LinkedIn</a><a href="https://zoehall.dev">zoehall.dev</a></div>
+</footer>
+</div>
+<script>
+{
+
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1600)}catch(e){btn.textContent='Select and copy the text';}}
+
+
+const KEY='worthit-posts-v1';let st=load(KEY,{});
+const f=document.getElementById('f'),out=document.getElementById('out');
+f.querySelectorAll('[data-f]').forEach(el=>el.value=st[el.dataset.f]||'');
+const cap=x=>x?x.charAt(0).toUpperCase()+x.slice(1)+(/[.!?]$/.test(x)?'':'.'):x;
+function outlines(){
+ const g=k=>(st[k]||'').trim(),o=[];
+ for(const i of[1,2,3]){const t=g(`i${i}topic`);if(!t||!g(`i${i}wrong`))continue;
+  o.push({t,lines:[
+   ['Hook',`How are you handling ${t} on your team?`],
+   ['Wrong',cap(g(`i${i}wrong`))],
+   ['Right',cap(g(`i${i}right`))||'Add what you did instead.'],
+   ['Rule',cap(g(`i${i}rule`))||'Add the rule you\'d tell another engineer.'],
+   ['Close','Ask readers what has worked for them.'],
+   ['Graphic','Wrong and right side by side, with the rule underneath.']]});}
+ return o;
+}
+function render(){
+ const o=outlines();
+ if(!o.length){out.innerHTML='<p style="color:var(--body)">Fill in a topic and what was wrong, and your outline shows here.</p>';return}
+ out.innerHTML=o.map((p,n)=>`<div style="margin-top:${n?22:0}px"><div class="lbl">Post ${n+1}: ${esc(p.t)}</div><div class="out" style="background:#fff;border:1px solid var(--line)">${p.lines.map(([h,t])=>`<p><strong>${h}.</strong> ${esc(t)}</p>`).join('')}</div><button type="button" class="link" data-c="${n}" style="margin-top:6px">Copy outline</button></div>`).join('');
+}
+out.addEventListener('click',e=>{const i=e.target.dataset.c;if(i==null)return;const p=outlines()[+i];copyText(p.lines.map(([h,t])=>`${h}: ${t}`).join('\n'),e.target)});
+f.addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;st[k]=e.target.value;save(KEY,st);render()});
+document.getElementById('reset').onclick=()=>{st={};f.querySelectorAll('[data-f]').forEach(el=>el.value='');save(KEY,st);render()};
+render();
+
+}
+</script>
+</body>
+</html>

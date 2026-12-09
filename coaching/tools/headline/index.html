@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn headline builder | Worth It | Zoë Hall</title>
+<meta name="description" content="Write three LinkedIn headlines from your role, specialty, a result and the keywords recruiters search for.">
+<meta property="og:title" content="LinkedIn headline builder">
+<meta property="og:description" content="Write three LinkedIn headlines from your role, specialty, a result and the keywords recruiters search for.">
+<link rel="canonical" href="https://zoehall.dev/coaching/tools/headline">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2D42;--body:#4A4D63;--line:#D3D8DF;--bg:#EDF2F4;--soft:#F4F6F8;--red:#D80032;--unit:#7D879B}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;font-size:clamp(40px,7vw,68px);margin:12px 0}
+h2.sec{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1;margin:0 0 12px}
+.lead{font-size:19px;color:var(--body);max-width:700px;margin:0 0 32px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--body)}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.res{position:sticky;top:20px;border-top:4px solid var(--ink)}
+@media(max-width:900px){.res{position:static}}
+.fld{margin-top:14px}.fld:first-child{margin-top:0}
+.fld label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.hint{display:block;font-size:13px;color:var(--body);font-weight:400}
+input[type=text],input:not([type]),textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--soft);font:inherit;font-size:16px;padding:11px 12px;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:700;font-size:17px;margin-bottom:8px;padding:0}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;line-height:1.4;background:#fff}
+.opt input{width:18px;height:18px;accent-color:var(--ink);margin-top:2px;flex:none}
+.opt:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:8px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}.btn.go:hover{color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.out{background:var(--soft);border-radius:10px;padding:16px 18px;margin-top:12px}
+.out p{margin:0 0 8px}.out p:last-child{margin:0}
+.warn{color:#8A5A00;background:#FFF6E0;border-radius:8px;padding:8px 12px;font-size:14px;margin-top:8px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px;margin:10px 0}
+.bar{height:16px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:8px;transition:width .3s}
+.bar i.b{background:var(--unit)}
+.num{text-align:right;white-space:nowrap}
+.cta{margin-top:22px;padding-top:18px;border-top:1px solid #E3E7EC}
+.note{font-size:13px;color:var(--body);margin-top:10px}
+.rules{margin:48px 0 56px;max-width:760px}.rules li{margin-bottom:6px;color:var(--body)}
+.link{background:none;border:0;padding:0;font:inherit;font-size:14px;text-decoration:underline;color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Coaching" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; padding: 28px 0; border-bottom: 1px solid #D3D8DF">
+<a href="/" aria-label="Zoë Hall, home" style="font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; font-size: 26px; letter-spacing: .5px; text-decoration: none; color: #2B2D42">Zoë Hall</a>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 1px; text-transform: uppercase"><li><a href="/coaching?to=tiers" style="text-decoration: none; color: #2B2D42">Tiers</a></li><li><a href="/coaching?to=resources" style="text-decoration: none; color: #2B2D42">Resources</a></li><li><a href="/coaching?to=contact" style="text-decoration: none; color: #2B2D42">Contact</a></li><li><a href="/coaching/quiz" style="text-decoration: none; color: #D80032; font-weight: 700">Find your path</a></li></ul>
+</nav>
+<main style="padding:48px 0 0">
+<div class="mono">Free tool · Headline builder</div>
+<h1>Write a headline people remember</h1>
+<p class="lead">Your headline shows up everywhere your name does. Fill in four things and get three versions, each built for a different goal.</p>
+<div class="layout">
+<form id="f" class="card" novalidate>
+<div class="fld"><label for="role">Your role</label><input id="role" data-f="role" placeholder="Senior Frontend Engineer"></div>
+<div class="fld"><label for="spec">Your specialty</label><input id="spec" data-f="spec" placeholder="design systems"></div>
+<div class="fld"><label for="result">One result you're proud of</label><input id="result" data-f="result" placeholder="cut build time from 28 minutes to 2"></div>
+<div class="fld"><label for="who">Who you help or build for <span class="hint">optional</span></label><input id="who" data-f="who" placeholder="startups"></div>
+<div class="fld"><label for="kw">Keywords recruiters search <span class="hint">comma separated</span></label><input id="kw" data-f="kw" placeholder="React, TypeScript, accessibility"></div>
+<button type="button" class="link" id="reset" style="margin-top:12px">Clear</button>
+</form>
+<aside class="card res">
+<h2 class="mono" style="margin:0 0 8px">Three headlines</h2>
+<div id="out" aria-live="polite"></div>
+<div class="cta">
+<p style="margin:0 0 12px;font-weight:600">Want your whole LinkedIn profile rewritten?</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn go" href="https://buy.stripe.com/6oUaEXbSq7nZ5BLeqW5gc03">Start Foundation</a>
+<a class="btn" href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a>
+</div></div>
+</aside>
+</div>
+<section class="rules" aria-labelledby="rules-h">
+<h2 id="rules-h" class="sec">How it works</h2>
+<ul><li>Three patterns: title and result, a promise, and title with keywords for recruiter search.</li><li>Put the words recruiters search for early. Search results often cut the headline short.</li><li>Counts characters against LinkedIn's 220-character headline limit.</li><li>Your answers stay in your browser.</li></ul>
+</section>
+</main>
+<footer id="contact" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 28px 0 40px; border-top: 1px solid #D3D8DF; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4A4D63">
+<span>Zoë Hall · Harrisburg, PA · Remote</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a><a href="/coaching/quiz">Find your path</a><a href="mailto:zoefhall@gmail.com">zoefhall@gmail.com</a><a href="https://www.linkedin.com/in/zoefhall">LinkedIn</a><a href="https://zoehall.dev">zoehall.dev</a></div>
+</footer>
+</div>
+<script>
+{
+
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function copyText(t,btn){try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1600)}catch(e){btn.textContent='Select and copy the text';}}
+
+
+const KEY='worthit-headline-v1';let st=load(KEY,{});
+const f=document.getElementById('f'),out=document.getElementById('out'),MAX=220;
+f.querySelectorAll('[data-f]').forEach(el=>el.value=st[el.dataset.f]||'');
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+function opts(){
+ const g=k=>(st[k]||'').trim();if(!g('role'))return [];
+ const kw=g('kw').split(',').map(s=>s.trim()).filter(Boolean).join(', ');
+ const o=[];
+ o.push(['Title and result',`${g('role')}${g('spec')?', '+g('spec'):''}${g('result')?' | '+cap(g('result')):''}`]);
+ if(g('spec'))o.push(['A promise',`I build ${g('spec')} ${g('who')?g('who')+' can grow on':'teams can grow on'} | ${g('role')}`]);
+ o.push(['Found in search',`${g('role')}${g('spec')?' | '+cap(g('spec')):''}${kw?' | '+kw:''}`]);
+ return o;
+}
+function render(){
+ const o=opts();
+ if(!o.length){out.innerHTML='<p style="color:var(--body)">Enter your role and your headlines show here.</p>';return}
+ out.innerHTML=o.map(([h,t],i)=>`<div style="margin-top:14px"><div class="lbl">${esc(h)}</div><div class="out" style="background:#fff;border:1px solid var(--line)">${esc(t)}</div><div class="note" style="display:flex;justify-content:space-between;gap:10px"><span>${t.length} of ${MAX} characters${t.length>MAX?', too long':''}</span><button type="button" class="link" data-c="${i}">Copy</button></div></div>`).join('');
+}
+out.addEventListener('click',e=>{const i=e.target.dataset.c;if(i==null)return;copyText(opts()[+i][1],e.target)});
+f.addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;st[k]=e.target.value;save(KEY,st);render()});
+document.getElementById('reset').onclick=()=>{st={};f.querySelectorAll('[data-f]').forEach(el=>el.value='');save(KEY,st);render()};
+render();
+
+}
+</script>
+</body>
+</html>
