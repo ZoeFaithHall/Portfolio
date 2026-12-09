@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offer comparison calculator | Worth It | Zoë Hall</title>
+<meta name="description" content="Compare two job offers over four years: base, bonus, equity, sign-on and 401(k) match, with private equity counted at $0 unless you choose a value.">
+<meta property="og:title" content="Offer comparison calculator">
+<meta property="og:description" content="See which offer is actually worth more over four years.">
+<link rel="canonical" href="https://zoehall.dev/coaching/tools/offer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2D42;--body:#4A4D63;--line:#D3D8DF;--bg:#EDF2F4;--soft:#F4F6F8;--red:#D80032;--unit:#7D879B}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;font-size:clamp(40px,7vw,68px);margin:12px 0}
+.lead{font-size:19px;color:var(--body);max-width:700px;margin:0 0 32px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--body)}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.offers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:600px){.offers{grid-template-columns:minmax(0,1fr)}}
+fieldset{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0}
+legend{font-family:Anton,sans-serif;text-transform:uppercase;font-size:26px;padding:0 6px;margin-left:-6px}
+.fld{margin-top:14px}
+.fld label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.hint{display:block;font-size:13px;color:var(--body);font-weight:400}
+.box{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.box:focus-within{outline:3px solid var(--ink);outline-offset:1px}
+.box span{padding:0 0 0 12px;color:var(--unit)}.box span.r{padding:0 12px 0 0}
+.box input{flex:1;width:100%;border:0;background:transparent;font:inherit;font-size:16px;padding:11px 12px;color:var(--ink);outline:none}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px}
+.chk input{width:20px;height:20px;accent-color:var(--ink);margin-top:2px;flex:none}
+.res{position:sticky;top:20px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:14px;padding:24px}
+@media(max-width:900px){.res{position:static}}
+.big{font-size:clamp(40px,6vw,56px);letter-spacing:-1.5px;line-height:1;white-space:nowrap}
+.big .d{font-size:.42em;vertical-align:.98em;margin-right:.12em;color:var(--unit);letter-spacing:0}
+.verdict{font-size:19px;line-height:1.45;margin:10px 0 18px;font-weight:600}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:15px;margin:10px 0}
+.bar{height:16px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:8px;transition:width .3s}
+.bar i.b{background:var(--unit)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:18px}
+th,td{padding:8px 6px;border-bottom:1px solid #E3E7EC;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-weight:600;color:var(--body)}
+tfoot td{font-weight:700;border-bottom:0}
+.note{font-size:13px;color:var(--body);margin-top:14px}
+.cta{margin-top:22px;padding-top:18px;border-top:1px solid #E3E7EC}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}.btn.go:hover{color:#fff}
+.rules{margin:48px 0 56px;max-width:760px}
+.rules h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:32px;margin:0 0 10px}
+.rules li{margin-bottom:6px;color:var(--body)}
+.reset{background:none;border:0;padding:0;font:inherit;font-size:14px;text-decoration:underline;color:var(--ink);cursor:pointer;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Coaching" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; padding: 28px 0; border-bottom: 1px solid #D3D8DF">
+<a href="/" aria-label="Zoë Hall, home" style="font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; font-size: 26px; letter-spacing: .5px; text-decoration: none; color: #2B2D42">Zoë Hall</a>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 1px; text-transform: uppercase"><li><a href="/coaching?to=tiers" style="text-decoration: none; color: #2B2D42">Tiers</a></li><li><a href="/coaching?to=resources" style="text-decoration: none; color: #2B2D42">Resources</a></li><li><a href="/coaching?to=contact" style="text-decoration: none; color: #2B2D42">Contact</a></li><li><a href="/coaching/quiz" style="text-decoration: none; color: #D80032; font-weight: 700">Find your path</a></li></ul>
+</nav>
+<main style="padding:48px 0 0">
+<div class="mono">Free tool · Offer calculator</div>
+<h1>Which offer is worth more?</h1>
+<p class="lead">Enter two offers and see the total over four years, the time most equity takes to vest. Everything stays in your browser.</p>
+<div class="layout">
+<form id="f" class="offers" novalidate>
+
+</form>
+<aside class="res" aria-live="polite" aria-labelledby="res-h">
+<h2 id="res-h" class="mono" style="margin:0 0 8px">Four-year total</h2>
+<div id="out"></div>
+<div class="cta">
+<p style="margin:0 0 12px;font-weight:600">Negotiating one of these?</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn go" href="https://buy.stripe.com/5kQfZhg8G9w7e8hdmS5gc05">Start All In</a>
+<a class="btn" href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a>
+</div>
+<p class="note" style="margin-top:10px">All In includes offer negotiation support until you sign.</p>
+</div>
+</aside>
+</div>
+<section class="rules" aria-labelledby="rules-h">
+<h2 id="rules-h">How it counts</h2>
+<ul>
+<li>Totals cover four years. Bonus is counted at its target every year, and the sign-on bonus once, in year one.</li>
+<li>Public equity (RSUs) is spread evenly over its vesting years, with no price change unless you enter a yearly growth rate.</li>
+<li>Private equity counts as $0 unless you check the box and give it a value, because it may never pay out.</li>
+<li>The 401(k) match is a percent of base. Health cost is what you'd pay per year, subtracted from the total.</li>
+<li>Taxes aren't included, so compare offers in the same state, or adjust for the difference yourself.</li>
+</ul>
+<p class="note">This is an estimate to help you compare, not financial advice.</p>
+</section>
+</main>
+<footer id="contact" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 28px 0 40px; border-top: 1px solid #D3D8DF; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4A4D63">
+<span>Zoë Hall · Harrisburg, PA · Remote</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><a href="https://calendar.app.google/xkfMUyG27jCYAbRk6">Book a free call</a><a href="/coaching/quiz">Find your path</a><a href="mailto:zoefhall@gmail.com">zoefhall@gmail.com</a><a href="https://www.linkedin.com/in/zoefhall">LinkedIn</a><a href="https://zoehall.dev">zoehall.dev</a></div>
+</footer>
+</div>
+<script>
+{
+const F=[['base','Base salary','$','','yearly'],['bonus','Target bonus','','%','percent of base'],['equity','Equity grant','$','','total value at grant'],['vest','Vesting','','yrs','years to fully vest'],['growth','Yearly stock growth','','%','optional, public equity only'],['sign','Sign-on bonus','$','','one time'],['match','401(k) match','','%','percent of base'],['health','Your health cost','$','','per year, optional']];
+const DEF={a:{base:185000,bonus:10,equity:200000,vest:4,growth:0,sign:20000,match:4,health:0,priv:false,privCount:false},
+           b:{base:205000,bonus:0,equity:0,vest:4,growth:0,sign:0,match:6,health:0,priv:false,privCount:false}};
+const KEY='worthit-offer-v1';
+let st; try{st=JSON.parse(localStorage.getItem(KEY))||JSON.parse(JSON.stringify(DEF))}catch(e){st=JSON.parse(JSON.stringify(DEF))}
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const form=document.getElementById('f'),out=document.getElementById('out');
+const name={a:'Offer A',b:'Offer B'};
+form.innerHTML=['a','b'].map(k=>`<fieldset><legend>${name[k]}</legend>${F.map(([id,l,pre,suf,h])=>`<div class="fld"><label for="${k}-${id}">${l} <span class="hint">${h}</span></label><div class="box">${pre?`<span aria-hidden="true">${pre}</span>`:''}<input id="${k}-${id}" data-k="${k}" data-f="${id}" inputmode="decimal" autocomplete="off" value="${st[k][id]??''}">${suf?`<span class="r" aria-hidden="true">${suf}</span>`:''}</div></div>`).join('')}
+<label class="chk"><input type="checkbox" id="${k}-priv" data-k="${k}" data-f="priv" ${st[k].priv?'checked':''}><span>This is private-company equity</span></label>
+<label class="chk" id="${k}-pc-wrap" ${st[k].priv?'':'hidden'}><input type="checkbox" id="${k}-privCount" data-k="${k}" data-f="privCount" ${st[k].privCount?'checked':''}><span>Count it at the value above. Left unchecked, it counts as $0.</span></label></fieldset>`).join('')+'<p style="grid-column:1/-1;margin:0"><button type="button" class="reset" id="reset">Reset to the example</button></p>';
+function num(v){const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0}
+function calc(o){
+ const base=num(o.base),bonus=base*num(o.bonus)/100,match=base*num(o.match)/100,health=num(o.health);
+ const vest=Math.max(1,num(o.vest)||4),g=num(o.growth)/100;
+ const countEq=o.priv?(o.privCount?num(o.equity):0):num(o.equity);
+ let yrs=[];
+ for(let y=1;y<=4;y++){
+  const e=y<=vest? (countEq/vest)*(o.priv?1:Math.pow(1+g,y-1)) : 0;
+  yrs.push({base,bonus,equity:e,sign:y===1?num(o.sign):0,match,health:-health});
+ }
+ const tot=k=>yrs.reduce((s,y)=>s+y[k],0);
+ const parts={base:tot('base'),bonus:tot('bonus'),equity:tot('equity'),sign:tot('sign'),match:tot('match'),health:tot('health')};
+ const total=Object.values(parts).reduce((a,b)=>a+b,0);
+ const y1=Object.values(yrs[0]).reduce((a,b)=>a+b,0);
+ return {parts,total,y1};
+}
+function render(){
+ const A=calc(st.a),B=calc(st.b);
+ const max=Math.max(A.total,B.total,1),diff=A.total-B.total;
+ const lead=diff===0?'The two offers come out even over four years.':`<strong>${diff>0?'Offer A':'Offer B'} is worth about ${fmt(Math.abs(diff))} more</strong> over four years.`;
+ const rows=[['Base','base'],['Bonus','bonus'],['Equity','equity'],['Sign-on','sign'],['401(k) match','match'],['Health cost','health']];
+ out.innerHTML=`<p class="verdict">${lead}</p>
+ <div class="row"><span>Offer A</span><div class="bar"><i style="width:${Math.max(0,A.total/max*100)}%"></i></div><span class="num">${fmt(A.total)}</span></div>
+ <div class="row"><span>Offer B</span><div class="bar"><i class="b" style="width:${Math.max(0,B.total/max*100)}%"></i></div><span class="num">${fmt(B.total)}</span></div>
+ <table><thead><tr><th scope="col">Four years</th><th scope="col">Offer A</th><th scope="col">Offer B</th></tr></thead>
+ <tbody>${rows.map(([l,k])=>`<tr><th scope="row" style="font-weight:400">${l}</th><td>${fmt(A.parts[k])}</td><td>${fmt(B.parts[k])}</td></tr>`).join('')}</tbody>
+ <tfoot><tr><td>Year one</td><td>${fmt(A.y1)}</td><td>${fmt(B.y1)}</td></tr></tfoot></table>`;
+ try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+}
+form.addEventListener('input',e=>{const t=e.target,k=t.dataset.k,f=t.dataset.f;if(!k)return;st[k][f]=t.type==='checkbox'?t.checked:t.value;if(f==='priv')document.getElementById(`${k}-pc-wrap`).hidden=!t.checked;render()});
+document.getElementById('reset').addEventListener('click',()=>{st=JSON.parse(JSON.stringify(DEF));for(const k of['a','b']){for(const[id]of F)document.getElementById(`${k}-${id}`).value=st[k][id];document.getElementById(`${k}-priv`).checked=st[k].priv;document.getElementById(`${k}-privCount`).checked=st[k].privCount;document.getElementById(`${k}-pc-wrap`).hidden=!st[k].priv}render()});
+render();
+}
+</script>
+</body>
+</html>
