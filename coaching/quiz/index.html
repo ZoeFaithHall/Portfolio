@@ -87,6 +87,8 @@ const TIERS={
     gets:['Everything in Foundation','Weekly 60-minute calls','Target roles, companies and outreach messages','Mock interviews with written feedback','A job search plan or a promotion case']},
  A:{name:'All In',price:'3,500',len:'12 weeks',pay:'https://buy.stripe.com/5kQfZhg8G9w7e8hdmS5gc05',
     gets:['Everything in Momentum','Your voice and six posts written together','A content calendar for the next quarter','Offer negotiation support until you sign','Written feedback between calls']},
+ D:{name:'Done for you',price:'900',len:'one time, delivered in 2 weeks',pay:BOOK,cta:'Book a call to start',
+    gets:['A full rebrand, written and designed for you','A guide to your voice and positioning','Your LinkedIn headline, About section and banner, redone','A visual style and reusable graphic template for your posts','4 LinkedIn posts with graphics','20 target companies, each with a named contact and a message']},
  S:{name:'Single session',price:'275',len:'60 minutes',pay:'https://buy.stripe.com/14A28r9KidMnc09ciO5gc02',
     gets:['One 60-minute call on one problem','Specific next steps','A short written summary']}
 };
@@ -100,16 +102,19 @@ const Q=[
   ['A resume and LinkedIn that actually get answers',{F:2}],
   ['Someone in my corner every week',{M:2}],
   ['The offer, the title and a name people recognize',{A:2}],
-  ['Help with one specific thing',{S:3}]]},
+  ['Help with one specific thing',{S:3}],
+  ['Someone to rebrand me and do the outreach for me',{D:3},'You want the rebrand and the outreach done for you.']]},
  {q:'How much time can you give this?',o:[
   ['A couple of weeks',{F:1}],
   ['About six weeks',{M:1}],
   ['A full quarter',{A:1}],
-  ['One hour',{S:2}]]},
+  ['One hour',{S:2}],
+  ['Almost none, I want it handled',{D:2}]]},
  {q:'How do you feel about posting about your work?',o:[
   ['Not a priority right now',{}],
   ['I want to, but it sounds like someone else wrote it',{A:2},'You want to show up online in your own voice.'],
-  ['I already post and want it to bring in recruiters',{A:1}]]},
+  ['I already post and want it to bring in recruiters',{A:1,D:1}],
+  ['I want someone to write the posts for me',{D:2},'You want posts that sound like you without writing them yourself.']]},
  {q:'Is a salary or offer conversation coming up?',o:[
   ['Yes, in the next few months',{A:1,M:1},'A pay conversation is coming, so negotiation prep matters.'],
   ['Not yet',{}],
@@ -134,13 +139,13 @@ function render(){
  const b=el.querySelector('#back');if(b)b.onclick=()=>{i--;render()};
 }
 function result(){
- const s={F:0,M:0,A:0,S:0};const why=[];
+ const s={F:0,M:0,A:0,S:0,D:0};const why=[];
  ans.forEach((a,k)=>{const o=Q[k].o[a];for(const t in o[1])s[t]+=o[1][t];if(o[2])why.push(o[2])});
  let pick='M';
  if(ans[1]===3&&ans[2]===3)pick='S';
- else{const order=['M','A','F','S'];pick=order.reduce((b,t)=>s[t]>s[b]?t:b,'M')}
+ else{const order=['M','A','D','F','S'];pick=order.reduce((b,t)=>s[t]>s[b]?t:b,'M')}
  const t=TIERS[pick];
- const others=['F','M','A'].filter(x=>x!==pick).map(x=>`<a href="${TIERS[x].pay}">${TIERS[x].name}, $${TIERS[x].price}</a>`).join(' or ');
+ const others=['F','M','A','D'].filter(x=>x!==pick).map(x=>`<a href="${x==='D'?'/coaching?to=done-for-you':TIERS[x].pay}">${TIERS[x].name} ($${TIERS[x].price})</a>`);const othersText=others.length>1?others.slice(0,-1).join(', ')+' or '+others[others.length-1]:others[0];
  el.innerHTML=`<div class="result" aria-live="polite">
  <div class="mono" style="color:var(--body)">Your path</div>
  <h2 tabindex="-1">${t.name}</h2>
@@ -148,9 +153,9 @@ function result(){
  ${why.length?`<p style="font-size:18px;line-height:1.55;margin:20px 0 0">${why.join(' ')}</p>`:''}
  <ul>${t.gets.map(g=>`<li>${g}</li>`).join('')}</ul>
  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
- <a class="btn primary" href="${t.pay}">Start ${t.name}</a>
+ <a class="btn primary" href="${t.pay}">${t.cta||'Start '+t.name}</a>
  <a class="btn ghost" href="${BOOK}">Book a free call first</a></div>
- <p class="alt">Not quite right? Look at ${others}, or <a href="/coaching?to=tiers">see all the tiers</a>. <button type="button" class="link" id="again">Take the quiz again</button></p></div>`;
+ <p class="alt">Not quite right? Look at ${othersText}, or <a href="/coaching?to=tiers">see all the tiers</a>. <button type="button" class="link" id="again">Take the quiz again</button></p></div>`;
  el.querySelector('h2').focus();
  el.querySelector('#again').onclick=()=>{i=0;ans.length=0;render()};
 }
