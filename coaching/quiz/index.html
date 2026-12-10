@@ -154,7 +154,7 @@ function result(){
  <ul>${t.gets.map(g=>`<li>${g}</li>`).join('')}</ul>
  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
  <a class="btn primary" href="${t.pay}">${t.cta||'Start '+t.name}</a>
- ${t.pay===BOOK?'':`<a class="btn ghost" href="${BOOK}">Book a free call first</a>`}</div>
+ ${pick==='D'?'':`<a class="btn ghost" href="${BOOK}">Book a free call first</a>`}</div>
  <p class="alt">Not quite right? Look at ${othersText}, or <a href="/coaching?to=tiers">see all the tiers</a>. <button type="button" class="link" id="again">Take the quiz again</button></p></div>`;
  el.querySelector('h2').focus();
  el.querySelector('#again').onclick=()=>{i=0;ans.length=0;render()};
