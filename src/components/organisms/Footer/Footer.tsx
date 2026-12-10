@@ -18,6 +18,7 @@ const navLinks: readonly FooterLink[] = [
 ];
 
 const workLinks: readonly FooterLink[] = [
+  { to: '/coaching', label: 'coaching' },
   { to: 'https://runelabco.vercel.app', label: 'rune lab' },
   { to: 'mailto:zoe@runelab.co',   label: 'consulting' },
   { to: 'https://www.the-creator-book.com/', label: 'the creator' },
