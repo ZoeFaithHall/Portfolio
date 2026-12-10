@@ -65,7 +65,7 @@ footer{padding:40px 0;font-family:'JetBrains Mono',monospace;font-size:14px;colo
 <div class="wrap">
 <nav aria-label="Coaching" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; padding: 28px 0; border-bottom: 1px solid #D3D8DF">
 <a href="/" aria-label="Zoë Hall, home" style="font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; font-size: 26px; letter-spacing: .5px; text-decoration: none; color: #2B2D42">Zoë Hall</a>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 1px; text-transform: uppercase"><li><a href="/coaching?to=tiers" style="text-decoration: none; color: #2B2D42">Tiers</a></li><li><a href="/coaching?to=resources" style="text-decoration: none; color: #2B2D42">Resources</a></li><li><a href="/coaching?to=contact" style="text-decoration: none; color: #2B2D42">Contact</a></li><li><a href="/coaching/quiz" aria-current="page" style="text-decoration: none; color: #D80032; font-weight: 700">Find your path</a></li></ul>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 1px; text-transform: uppercase"><li><a href="/coaching?to=tiers" style="text-decoration: none; color: #2B2D42">Tiers</a></li><li><a href="/coaching?to=done-for-you" style="text-decoration: none; color: #2B2D42">Done for you</a></li><li><a href="/coaching?to=resources" style="text-decoration: none; color: #2B2D42">Resources</a></li><li><a href="/coaching?to=contact" style="text-decoration: none; color: #2B2D42">Contact</a></li><li><a href="/coaching/quiz" aria-current="page" style="text-decoration: none; color: #D80032; font-weight: 700">Find your path</a></li></ul>
 </nav>
 <main id="main" class="inner" style="padding:56px 0 64px">
 <div class="mono" style="color:var(--body)">Worth It · Find your path</div>
@@ -103,7 +103,7 @@ const Q=[
   ['Someone in my corner every week',{M:2}],
   ['The offer, the title and a name people recognize',{A:2}],
   ['Help with one specific thing',{S:3}],
-  ['Someone to rebrand me and do the outreach for me',{D:3},'You want the rebrand and the outreach done for you.']]},
+  ['Someone to rebrand me and do the outreach for me',{D:3},'You\'d rather have the rebrand and the outreach handled for you.']]},
  {q:'How much time can you give this?',o:[
   ['A couple of weeks',{F:1}],
   ['About six weeks',{M:1}],
@@ -114,7 +114,7 @@ const Q=[
   ['Not a priority right now',{}],
   ['I want to, but it sounds like someone else wrote it',{A:2},'You want to show up online in your own voice.'],
   ['I already post and want it to bring in recruiters',{A:1,D:1}],
-  ['I want someone to write the posts for me',{D:2},'You want posts that sound like you without writing them yourself.']]},
+  ['I want someone to write the posts for me',{D:2},'Posts that sound like you, without writing them yourself, matter too.']]},
  {q:'Is a salary or offer conversation coming up?',o:[
   ['Yes, in the next few months',{A:1,M:1},'A pay conversation is coming, so negotiation prep matters.'],
   ['Not yet',{}],
@@ -154,7 +154,7 @@ function result(){
  <ul>${t.gets.map(g=>`<li>${g}</li>`).join('')}</ul>
  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
  <a class="btn primary" href="${t.pay}">${t.cta||'Start '+t.name}</a>
- <a class="btn ghost" href="${BOOK}">Book a free call first</a></div>
+ ${t.pay===BOOK?'':`<a class="btn ghost" href="${BOOK}">Book a free call first</a>`}</div>
  <p class="alt">Not quite right? Look at ${othersText}, or <a href="/coaching?to=tiers">see all the tiers</a>. <button type="button" class="link" id="again">Take the quiz again</button></p></div>`;
  el.querySelector('h2').focus();
  el.querySelector('#again').onclick=()=>{i=0;ans.length=0;render()};
