@@ -59,7 +59,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .alt{margin-top:28px;padding-top:20px;border-top:1px solid #E3E7EC;color:var(--body);font-size:16px;line-height:1.6}
 footer{padding:40px 0;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--body)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-</style>
+[tabindex="-1"]:focus{outline:none}</style>
 </head>
 <body>
 <div class="wrap">
@@ -121,7 +121,7 @@ const Q=[
   ['I don\'t know',{}]]}
 ];
 const el=document.getElementById('quiz');
-let i=0;const ans=[];
+let i=0,started=false;const ans=[];
 function render(){
  if(i>=Q.length)return result();
  const q=Q[i];const pct=Math.round(i/Q.length*100);
@@ -132,10 +132,10 @@ function render(){
  </fieldset><p class="err" id="err" role="alert"></p>
  <div class="row">${i?'<button type="button" class="ghost" id="back">Back</button>':'<span></span>'}
  <button type="submit" class="primary">${i===Q.length-1?'See my path':'Next'}</button></div></form>`;
- el.querySelector('legend').focus();
+ if(started)el.querySelector('legend').focus();
  el.querySelector('form').onsubmit=e=>{e.preventDefault();const c=el.querySelector('input:checked');
   if(!c){el.querySelector('#err').textContent='Pick one answer to keep going.';el.querySelector('input').focus();return}
-  ans[i]=+c.value;i++;render()};
+  ans[i]=+c.value;i++;started=true;render()};
  const b=el.querySelector('#back');if(b)b.onclick=()=>{i--;render()};
 }
 function result(){
