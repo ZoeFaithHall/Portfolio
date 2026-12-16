@@ -8,7 +8,6 @@ const navAnchors = [
   { href: '#philosophy',   label: 'philosophy' },
   { href: '#case-studies', label: 'case studies' },
   { href: 'https://www.the-creator-book.com/', label: 'the book' },
-  { href: '/coaching',     label: 'coaching' },
   { href: '#contact',      label: 'contact' },
 ];
 

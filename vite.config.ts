@@ -8,17 +8,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(import.meta.dirname, 'index.html'),
-        coaching: path.resolve(import.meta.dirname, 'coaching/index.html'),
-        quiz: path.resolve(import.meta.dirname, 'coaching/quiz/index.html'),
-        offer: path.resolve(import.meta.dirname, 'coaching/tools/offer/index.html'),
-        level: path.resolve(import.meta.dirname, 'coaching/tools/level/index.html'),
-        promo: path.resolve(import.meta.dirname, 'coaching/tools/promo/index.html'),
-        bullets: path.resolve(import.meta.dirname, 'coaching/tools/bullets/index.html'),
-        negotiate: path.resolve(import.meta.dirname, 'coaching/tools/negotiate/index.html'),
-        interview: path.resolve(import.meta.dirname, 'coaching/tools/interview/index.html'),
-        headline: path.resolve(import.meta.dirname, 'coaching/tools/headline/index.html'),
-        posts: path.resolve(import.meta.dirname, 'coaching/tools/posts/index.html'),
-        match: path.resolve(import.meta.dirname, 'coaching/tools/match/index.html'),
       },
     },
   },
